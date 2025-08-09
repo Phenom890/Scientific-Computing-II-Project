@@ -8,6 +8,8 @@
 double vector_vector(int m, int n, double* vecA, double* vecB);
 void matrix_vector(int m, int n, double** matA, double* vecA, double* matB);
 void matrix_matrix(int m, int n, double** matA,double** matB, double** matC);
+void printMatrix(double** matrix, int dimension);
+void printVector(double* vector, int dimension);
 
 
 int main(int argc, char* argv) {
@@ -15,6 +17,8 @@ int main(int argc, char* argv) {
     // int rows = (int)argv[1];
     // int columns = (int)argv[2];
     // printf("Rows = %d, Columns = %d\n", rows, columns);
+
+    srand(time(0));
    
     int N;
     printf("Please enter the number of dimensions : ");
@@ -27,52 +31,104 @@ int main(int argc, char* argv) {
 
     for(int i = 0; i < N; i++) {
         matmatA[i] = (double*)malloc(N * sizeof(double));
-        matmatC[i] = (double*)malloc(N * sizeof(double));
         matmatB[i] = (double*)malloc(N * sizeof(double));
+        matmatC[i] = (double*)malloc(N * sizeof(double));
     }
+
     // matrix vector
     double** matvecA = (double**)malloc(N * sizeof(double*));
     for(int i = 0; i < N; i++) {
         matvecA[i] = (double*)malloc(N * sizeof(double));
     }
-    double* matvecB = (double*)malloc(N * sizeof(double));
     double* vecA = (double*)malloc(N * sizeof(double));
+    double* vecB = (double*)malloc(N * sizeof(double));
 
     // vector vector
     double* vecvecA = (double*)malloc(N * sizeof(double));
     double* vecvecB = (double*)malloc(N * sizeof(double));
 
 
+    // Fill the values in the matrix
+    
+    for(int i = 0; i < N; i++) {
+        for(int j = 0; j < N; j++) {
+            double value = (rand() % 50) + 1;
+            matmatA[i][j] = value;
+        }
+    }  
+    
+    for(int i = 0; i < N; i++) {
+        for(int j = 0; j < N; j++) {
+            double value = (rand() % 50) + 1;
+            matmatB[i][j] = value;
+        }
+    }  
+    
 
 
+    // Fill the values for matrix vector
+    for(int i = 0; i < N; i++) {
+        for(int j = 0; j < N; j++) {
+            double value = (rand() % 50) + 1;
+            matvecA[i][j] = value;
+        }
+    }  
+
+    for(int i = 0; i < N; i++) {
+        double value = (rand() % 50) + 1;
+        vecA[i] = value;
+    }
+    
 
     
     // called functions all work
     matrix_matrix(N, N, matmatA, matmatB, matmatC);
-    matrix_vector(N, N, matvecA, vecA, matvecB);
-    double answer = vector_vector(N, N, vecvecA, vecvecB);
-    printf("The answer is %lf\n", answer);
+    matrix_vector(N, N, matvecA, vecA, vecB);
+    // double answer = vector_vector(N, N, vecvecA, vecvecB);
+    // printf("The answer is %lf\n", answer);
 
 
 
 
+    // print matrix and the resultant solution matrix
+    // printMatrix(matmatA, N);
+    // printf("\n");
+    // printMatrix(matmatB, N);
+    // printf("\n");
+    // printf("Resultant Matrix (%dx%d):\n", N, N);
+    // printMatrix(matmatC, N);
 
-    for(int i = 0; i < N; i++) {
-        for(int j = 0; j < N; j++) {
-            printf("%4f ", matmatC[i][j]);
-        }
-        printf("\n");
-    } 
-    
+
+    // print matrix, vector and the resultant vector
     printf("\n");
+    printMatrix(matvecA, N);
+    printf("\n");
+    printVector(vecA, N);
+    printf("\n");
+    printf("The resultant vector (%dx1):\n", N);
+    printVector(vecB, N);
 
-    for(int i = 0; i < N; i++) {
-        printf("%4f ", matvecB[i]);
-        }
-        printf("\n");
 
 
 
+    // Free allocated memory
+    for (int i = 0; i < N; i++) {
+        free(matmatA[i]);
+        free(matmatB[i]);
+        free(matmatC[i]);
+        free(matvecA[i]);
+    }
+   
+    free(matmatA);
+    free(matmatB);
+    free(matmatC);
+    free(matvecA);
+    free(vecB);
+    free(vecvecA);
+    free(vecvecB);
+    free(vecA);
+   
+   
     return 0;
 }
 
@@ -100,5 +156,20 @@ void matrix_matrix(int m, int n, double** matA,double** matB, double** matC) {
                 matC[i][j] += matA[i][k] * matB[k][j];
             }
         }
+    }
+}
+
+void printMatrix(double** matrix, int dimension) {
+    for(int i = 0; i < dimension; i++) {
+        for(int j = 0; j < dimension; j++) {
+            printf("%6.2f ", matrix[i][j]);
+        }
+        printf("\n");
+    } 
+}
+
+void printVector(double* vector, int dimension) {
+    for(int i = 0; i < dimension; i++) {
+        printf("%6.2lf\n", vector[i]);
     }
 }
