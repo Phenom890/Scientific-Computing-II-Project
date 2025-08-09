@@ -6,8 +6,8 @@
 
 
 double vector_vector(int m, int n, double* vecA, double* vecB);
-void matrix_vector(int m, int n, double (*matA)[3], double* vecA, double* matB);
-void matrix_matrix(int m, int n, double (*matA)[n],double (*matB)[n], double (*matC)[n]);
+void matrix_vector(int m, int n, double** matA, double* vecA, double* matB);
+void matrix_matrix(int m, int n, double** matA,double** matB, double** matC);
 
 
 int main(int argc, char* argv) {
@@ -16,52 +16,58 @@ int main(int argc, char* argv) {
     // int columns = (int)argv[2];
     // printf("Rows = %d, Columns = %d\n", rows, columns);
    
-   
+    int N;
+    printf("Please enter the number of dimensions : ");
+    scanf("%d", &N);
 
-    double matA[][3] = {
-        {1, 2, 3},
-        {4, 5, 6},
-        {7, 8, 9}
-    }; 
+    // matrix matrix
+    double** matmatA = (double**)malloc(N * sizeof(double*));
+    double** matmatB = (double**)malloc(N * sizeof(double*));
+    double** matmatC = (double**)malloc(N * sizeof(double*));
+
+    for(int i = 0; i < N; i++) {
+        matmatA[i] = (double*)malloc(N * sizeof(double));
+        matmatC[i] = (double*)malloc(N * sizeof(double));
+        matmatB[i] = (double*)malloc(N * sizeof(double));
+    }
+    // matrix vector
+    double** matvecA = (double**)malloc(N * sizeof(double*));
+    for(int i = 0; i < N; i++) {
+        matvecA[i] = (double*)malloc(N * sizeof(double));
+    }
+    double* matvecB = (double*)malloc(N * sizeof(double));
+    double* vecA = (double*)malloc(N * sizeof(double));
+
+    // vector vector
+    double* vecvecA = (double*)malloc(N * sizeof(double));
+    double* vecvecB = (double*)malloc(N * sizeof(double));
+
+
+
+
+
     
-    double matB[][3] = {
-        {9, 8, 7},
-        {6, 5, 4},
-        {3, 2, 1}
-    };
-    
-    double matC[][3] = {
-       {},{},{}
-    }; 
-    
-    double matD[3];
-
-    double vecA[] = {2, 1, 3};
-
-    double vecC[] = {3, 2, 4};
-    double vecD[] = {4, 2, 5};
-
     // called functions all work
-    matrix_matrix(3, 3, matA, matB, matC);
-    matrix_vector(3, 3, matA, vecA, matD);
-    double answer = vector_vector(3, 3, vecC, vecD);
+    matrix_matrix(N, N, matmatA, matmatB, matmatC);
+    matrix_vector(N, N, matvecA, vecA, matvecB);
+    double answer = vector_vector(N, N, vecvecA, vecvecB);
     printf("The answer is %lf\n", answer);
 
 
 
 
 
-    for(int i = 0; i < 3; i++) {
-        for(int j = 0; j < 3; j++) {
-            printf("%4f ", matC[i][j]);
+    for(int i = 0; i < N; i++) {
+        for(int j = 0; j < N; j++) {
+            printf("%4f ", matmatC[i][j]);
         }
         printf("\n");
     } 
     
     printf("\n");
 
-    for(int i = 0; i < 3; i++) {
-        printf("%4f ", matD[i]);
+    for(int i = 0; i < N; i++) {
+        printf("%4f ", matvecB[i]);
         }
         printf("\n");
 
@@ -79,7 +85,7 @@ double vector_vector(int m, int n, double* vecA, double* vecB){
     return result;
 }
 
-void matrix_vector(int m, int n, double (*matA)[3], double* vecA, double* matB){
+void matrix_vector(int m, int n, double** matA, double* vecA, double* matB) {
     for(int i = 0; i < m; i++) {
         for(int j = 0; j < n; j++) {
             matB[i] += matA[i][j] * vecA[j];
@@ -87,8 +93,7 @@ void matrix_vector(int m, int n, double (*matA)[3], double* vecA, double* matB){
     }
 }
 
-
-void matrix_matrix(int m, int n, double (*matA)[n],double (*matB)[n], double (*matC)[n]) {
+void matrix_matrix(int m, int n, double** matA,double** matB, double** matC) {
     for(int i = 0; i < m; i++) {
         for(int j = 0; j < n; j++) {
             for(int k = 0; k < n; k++) {
