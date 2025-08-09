@@ -10,6 +10,22 @@ void matrix_vector(int m, int n, double** matA, double* vecA, double* matB);
 void matrix_matrix(int m, int n, double** matA,double** matB, double** matC);
 void printMatrix(double** matrix, int dimension);
 void printVector(double* vector, int dimension);
+void printMatrixVectorsResultant(
+    void (*printMatrixFunction)(double**, int), 
+    void (*printVectorFunction)(double*, int), 
+    double** Matrix, 
+    double* vectorA, 
+    double* vectorB, 
+    int dimension);
+void printMatrixMatrixResultant(
+    void (*printMatrixFuntion)(double**, int), 
+    double** MatrixA, 
+    double** MatrixB, 
+    double** MatrixC, 
+    int dimension);
+
+
+
 
 
 int main(int argc, char* argv) {
@@ -90,23 +106,11 @@ int main(int argc, char* argv) {
 
 
 
-    // print matrix and the resultant solution matrix
-    // printMatrix(matmatA, N);
-    // printf("\n");
-    // printMatrix(matmatB, N);
-    // printf("\n");
-    // printf("Resultant Matrix (%dx%d):\n", N, N);
-    // printMatrix(matmatC, N);
 
-
-    // print matrix, vector and the resultant vector
-    printf("\n");
-    printMatrix(matvecA, N);
-    printf("\n");
-    printVector(vecA, N);
-    printf("\n");
-    printf("The resultant vector (%dx1):\n", N);
-    printVector(vecB, N);
+    printf("Matrix Matrix\n");
+    printMatrixMatrixResultant(printMatrix, matmatA, matmatB, matmatC, N);
+    printf("Matrix Vector\n");
+    printMatrixVectorsResultant(printMatrix, printVector, matvecA, vecA, vecB, N);
 
 
 
@@ -172,4 +176,37 @@ void printVector(double* vector, int dimension) {
     for(int i = 0; i < dimension; i++) {
         printf("%6.2lf\n", vector[i]);
     }
+}
+
+// void printMatrixVectorResultant(double** matrix, double* vector1, double* vector2, int dimension)
+void printMatrixVectorsResultant(
+        void (*printMatrixFunction)(double**, int), 
+        void (*printVectorFunction)(double*, int), 
+        double** Matrix, 
+        double* vectorA, 
+        double* vectorB, 
+        int dimension) {
+    
+    printf("\n");
+    printMatrixFunction(Matrix, dimension);
+    printf("\n");
+    printVectorFunction(vectorA, dimension);
+    printf("\n");
+    printf("The resultant vector (%dx1):\n", dimension);
+    printVectorFunction(vectorB, dimension);
+}
+
+void printMatrixMatrixResultant(
+        void (*printMatrixFuntion)(double**, int), 
+        double** MatrixA, 
+        double** MatrixB, 
+        double** MatrixC, 
+        int dimension) {
+
+    printMatrix(MatrixA, dimension);
+    printf("\n");
+    printMatrix(MatrixB, dimension);
+    printf("\n");
+    printf("Resultant Matrix (%dx%d):\n", dimension, dimension);
+    printMatrix(MatrixC, dimension);
 }
