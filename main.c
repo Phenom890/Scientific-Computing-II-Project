@@ -25,6 +25,11 @@ void printMatrixMatrixResultant(
     double** MatrixC, 
     int dimension);
 
+void printVectorVectorResultant(
+    void (*printVectorFunction)(double*, int), 
+    double* vectorA, 
+    double* vectorB, 
+    int dimension);
 
 
 int main(int argc, char* argv) {
@@ -91,20 +96,38 @@ int main(int argc, char* argv) {
     for(int i = 0; i < N; i++) {
         double value = (rand() % RANGE) + 1;
         vecA[i] = value;
+    } 
+    
+    
+    // Vector Vector
+    // Vector A 
+    for(int i = 0; i < N; i++) {
+        double value = (rand() % RANGE) + 1;
+        vecvecA[i] = value;
+    }
+
+    // Vector B
+    for(int i = 0; i < N; i++) {
+        double value = (rand() % RANGE) + 1;
+        vecvecB[i] = value;
     }
     
 
     
     matrix_matrix(N, matmatA, matmatB, matmatC);
     matrix_vector(N, matvecA, vecA, vecB);
-    // double answer = vector_vector(N, vecvecA, vecvecB);
-    // printf("The answer is %lf\n", answer);
-
+    
 
     printf("Matrix Matrix\n");
     printMatrixMatrixResultant(printMatrix, matmatA, matmatB, matmatC, N);
+
     printf("\nMatrix Vector\n");
     printMatrixVectorsResultant(printMatrix, printVector, matvecA, vecA, vecB, N);
+
+    printf("\n Vector Vector\n");
+    printVectorVectorResultant(printVector, vecvecA, vecvecB, N);
+   
+
 
 
 
@@ -208,4 +231,17 @@ void printMatrixMatrixResultant(
     printf("\n");
     printf("Resultant Matrix (%dx%d):\n", dimension, dimension);
     printMatrix(MatrixC, dimension);
+}
+
+void printVectorVectorResultant(
+        void (*printVectorFunction)(double*, int), 
+        double* vectorA, 
+        double* vectorB, 
+        int dimension) {
+
+    printf("\nVector A (%dx1)\n", dimension);
+    printVectorFunction(vectorA, dimension);
+    printf("\nVector B (%dx1)\n", dimension);
+    printVectorFunction(vectorB, dimension);
+    printf("The answer to the vector is %.2lf\n", vector_vector(dimension, vectorA, vectorB));
 }
