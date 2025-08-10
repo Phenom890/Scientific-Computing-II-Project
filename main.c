@@ -2,38 +2,14 @@
 #include<stdlib.h>
 #include<time.h>
 #include<ctype.h>
+#include"matrix.c"
+#include"vector.c"
+
 
 #define RANGE 30
 
-// Function Prototypes
-double vector_vector(int dimension, double* vecA, double* vecB);
-void matrix_vector(int dimension, double** matA, double* vecA, double* matB);
-void matrix_matrix(int dimension, double** matA,double** matB, double** matC);
-void printMatrix(double** matrix, int dimension);
-void printVector(double* vector, int dimension);
-void printMatrixVectorsResultant(
-    void (*printMatrixFunction)(double**, int), 
-    void (*printVectorFunction)(double*, int), 
-    double** Matrix, 
-    double* vectorA, 
-    double* vectorB, 
-    int dimension);
-void printMatrixMatrixResultant(
-    void (*printMatrixFuntion)(double**, int), 
-    double** MatrixA, 
-    double** MatrixB, 
-    double** MatrixC, 
-    int dimension);
-
-void printVectorVectorResultant(
-    void (*printVectorFunction)(double*, int), 
-    double* vectorA, 
-    double* vectorB, 
-    int dimension);
-
 
 int main(int argc, char* argv) {
-
 
     srand(time(0));
    
@@ -74,7 +50,7 @@ int main(int argc, char* argv) {
         }
     }  
 
-    // Fill the values in the matrix B
+    // // Fill the values in the matrix B
     for(int i = 0; i < N; i++) {
         for(int j = 0; j < N; j++) {
             double value = (rand() % RANGE) + 1;
@@ -129,8 +105,6 @@ int main(int argc, char* argv) {
    
 
 
-
-
     // Free allocated memory
     for (int i = 0; i < N; i++) {
         free(matmatA[i]);
@@ -148,100 +122,5 @@ int main(int argc, char* argv) {
     free(vecvecB);
     free(vecA);
    
-    return 0;
-}
-
-// Operation Logic
-double vector_vector(int dimension, double* vecA, double* vecB){
-    double result;
-    for(int i = 0; i < dimension; i++) {
-        result += vecA[i] * vecB[i];
-    }
-    return result;
-}
-
-
-void matrix_vector(int dimension, double** matA, double* vecA, double* matB) {
-    for(int i = 0; i < dimension; i++) {
-        for(int j = 0; j < dimension; j++) {
-            matB[i] += matA[i][j] * vecA[j];
-        }
-    }
-}
-
-
-void matrix_matrix(int dimension, double** matA,double** matB, double** matC) {
-    for(int i = 0; i < dimension; i++) {
-        for(int j = 0; j < dimension; j++) {
-            for(int k = 0; k < dimension; k++) {
-                matC[i][j] += matA[i][k] * matB[k][j];
-            }
-        }
-    }
-}
-
-
-// Printing Functions
-void printMatrix(double** matrix, int dimension) {
-    for(int i = 0; i < dimension; i++) {
-        for(int j = 0; j < dimension; j++) {
-            printf("%8.2f ", matrix[i][j]);
-        }
-        printf("\n");
-    } 
-}
-
-
-void printVector(double* vector, int dimension) {
-    for(int i = 0; i < dimension; i++) {
-        printf("%8.2lf\n", vector[i]);
-    }
-}
-
-
-void printMatrixVectorsResultant(
-        void (*printMatrixFunction)(double**, int), 
-        void (*printVectorFunction)(double*, int), 
-        double** Matrix, 
-        double* vectorA, 
-        double* vectorB, 
-        int dimension) {
-    
-    printf("\nMatrix(%dx%d)\n", dimension, dimension);
-    printMatrixFunction(Matrix, dimension);
-    printf("\nVector(%dx1)\n", dimension);
-    printVectorFunction(vectorA, dimension);
-    printf("\n");
-    printf("The resultant vector (%dx1):\n", dimension);
-    printVectorFunction(vectorB, dimension);
-}
-
-
-void printMatrixMatrixResultant(
-        void (*printMatrixFuntion)(double**, int), 
-        double** MatrixA, 
-        double** MatrixB, 
-        double** MatrixC, 
-        int dimension) {
-
-    printf("\nMatrix A (%dx%d)\n", dimension, dimension);
-    printMatrix(MatrixA, dimension);
-    printf("\nMatrix B (%dx%d)\n", dimension, dimension);
-    printMatrix(MatrixB, dimension);
-    printf("\n");
-    printf("Resultant Matrix (%dx%d):\n", dimension, dimension);
-    printMatrix(MatrixC, dimension);
-}
-
-void printVectorVectorResultant(
-        void (*printVectorFunction)(double*, int), 
-        double* vectorA, 
-        double* vectorB, 
-        int dimension) {
-
-    printf("\nVector A (%dx1)\n", dimension);
-    printVectorFunction(vectorA, dimension);
-    printf("\nVector B (%dx1)\n", dimension);
-    printVectorFunction(vectorB, dimension);
-    printf("The answer to the vector is %.2lf\n", vector_vector(dimension, vectorA, vectorB));
+    return EXIT_SUCCESS;
 }
