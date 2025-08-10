@@ -1,0 +1,10 @@
+{
+    "files.associations": {
+        "time.h": "c",
+        "features.h": "c",
+        "struct_tm.h": "c",
+        "ctype.h": "c",
+        "stdlib.h": "c",
+        "libc-header-start.h": "c"
+    }
+}
