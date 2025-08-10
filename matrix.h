@@ -1,8 +1,8 @@
-void matrix_matrix(int dimension, double** matA,double** matB, double** matC);
+extern void matrix_matrix(int dimension, double** matA,double** matB, double** matC);
 
-void printMatrix(double** matrix, int dimension);
+extern void printMatrix(double** matrix, int dimension);
 
-void printMatrixMatrixResultant(
+extern void printMatrixMatrixResultant(
     void (*printMatrixFuntion)(double**, int), 
     double** MatrixA, 
     double** MatrixB, 

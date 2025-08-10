@@ -105,7 +105,7 @@ int main(int argc, char* argv) {
    
 
 
-    // Free allocated memory
+    // Free the earlier allocated memory space on the heap
     for (int i = 0; i < N; i++) {
         free(matmatA[i]);
         free(matmatB[i]);
