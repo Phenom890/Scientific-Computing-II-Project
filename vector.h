@@ -1,7 +1,10 @@
 double vector_vector(int dimension, double* vecA, double* vecB);
-void matrix_vector(int dimension, double** matA, double* vecA, double* matB);
+
+void matrix_vector(int dimension, double** matA, double* vecA, double* matvecB);
+
 void printVector(double* vector, int dimension);
-void printMatrixVectorsResultant(
+
+void printMatrixVectorResultant(
     void (*printMatrixFunction)(double**, int), 
     void (*printVectorFunction)(double*, int), 
     double** Matrix, 

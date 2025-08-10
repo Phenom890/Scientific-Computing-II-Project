@@ -98,7 +98,7 @@ int main(int argc, char* argv) {
     printMatrixMatrixResultant(printMatrix, matmatA, matmatB, matmatC, N);
 
     printf("\nMatrix Vector\n");
-    printMatrixVectorsResultant(printMatrix, printVector, matvecA, vecA, vecB, N);
+    printMatrixVectorResultant(printMatrix, printVector, matvecA, vecA, vecB, N);
 
     printf("\n Vector Vector\n");
     printVectorVectorResultant(printVector, vecvecA, vecvecB, N);
@@ -122,5 +122,5 @@ int main(int argc, char* argv) {
     free(vecvecB);
     free(vecA);
    
-    return EXIT_SUCCESS;
+    return 0;
 }

@@ -1,3 +1,4 @@
+// Operation logic for vector vector multiplication
 double vector_vector(int dimension, double* vecA, double* vecB){
     double result;
     for(int i = 0; i < dimension; i++) {
@@ -7,16 +8,17 @@ double vector_vector(int dimension, double* vecA, double* vecB){
 }
 
 
-void matrix_vector(int dimension, double** matA, double* vecA, double* matB) {
+// Operation logic for matrix vector multiplication
+void matrix_vector(int dimension, double** matA, double* vecA, double* matvecB) {
     for(int i = 0; i < dimension; i++) {
         for(int j = 0; j < dimension; j++) {
-            matB[i] += matA[i][j] * vecA[j];
+            matvecB[i] += matA[i][j] * vecA[j];
         }
     }
 }
 
 
-
+// Function to print a vector of Nx1 dimension
 void printVector(double* vector, int dimension) {
     for(int i = 0; i < dimension; i++) {
         printf("%8.2lf\n", vector[i]);
@@ -24,7 +26,8 @@ void printVector(double* vector, int dimension) {
 }
 
 
-void printMatrixVectorsResultant(
+// Function to print the resultant vector of a NxN matrix and a Nx1 vector, accepting a custom printing function
+void printMatrixVectorResultant(
         void (*printMatrixFunction)(double**, int), 
         void (*printVectorFunction)(double*, int), 
         double** Matrix, 
@@ -42,6 +45,7 @@ void printMatrixVectorsResultant(
 }
 
 
+// Function to print the resultant vector of two Nx1 vectors, accepting a custom printing function
 void printVectorVectorResultant(
         void (*printVectorFunction)(double*, int), 
         double* vectorA, 

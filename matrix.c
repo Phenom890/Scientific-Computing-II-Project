@@ -1,8 +1,4 @@
-// #include<stdio.h>
-// #include<stdlib.h>
-// #include<time.h>
-// #include<ctype.h>
-
+// Operation logic for matrix matrix multiplication
 void matrix_matrix(int dimension, double** matA,double** matB, double** matC) {
     for(int i = 0; i < dimension; i++) {
         for(int j = 0; j < dimension; j++) {
@@ -14,7 +10,7 @@ void matrix_matrix(int dimension, double** matA,double** matB, double** matC) {
 }
 
 
-// Printing Functions
+// Function to print a matrix with NxN dimension
 void printMatrix(double** matrix, int dimension) {
     for(int i = 0; i < dimension; i++) {
         for(int j = 0; j < dimension; j++) {
@@ -24,6 +20,8 @@ void printMatrix(double** matrix, int dimension) {
     } 
 }
 
+
+// Function to print the resultant matrix of two NxN matrices, accepting a custom print function
 void printMatrixMatrixResultant(
         void (*printMatrixFuntion)(double**, int), 
         double** MatrixA, 
