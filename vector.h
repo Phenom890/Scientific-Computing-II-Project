@@ -1,3 +1,6 @@
+#ifndef VECTOR_H
+#define VECTOR_H
+
 double vector_vector(int dimension, double* vecA, double* vecB);
 
 void matrix_vector(int dimension, double** matA, double* vecA, double* matvecB);
@@ -18,3 +21,5 @@ void printVectorVectorResultant(
     double* vectorA, 
     double* vectorB, 
     int dimension);
+
+#endif // VECTOR_H

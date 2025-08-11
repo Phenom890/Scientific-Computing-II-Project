@@ -1,3 +1,6 @@
+#include<stdio.h>
+#include "vector.h"
+
 // Operation logic for vector vector multiplication
 double vector_vector(int dimension, double* vecA, double* vecB){
     double result;

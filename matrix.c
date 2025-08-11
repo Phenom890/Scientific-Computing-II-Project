@@ -1,3 +1,6 @@
+#include <stdio.h>
+#include "matrix.h"
+
 // Operation logic for matrix matrix multiplication
 void matrix_matrix(int dimension, double** matA,double** matB, double** matC) {
     for(int i = 0; i < dimension; i++) {

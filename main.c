@@ -2,8 +2,8 @@
 #include<stdlib.h>
 #include<time.h>
 #include<ctype.h>
-#include"matrix.c"
-#include"vector.c"
+#include"matrix.h"
+#include"vector.h"
 
 
 #define RANGE 30
